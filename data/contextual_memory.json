@@ -1,32 +1,38 @@
 {
     "has_anomaly": {
         "anomaly_reasoning": {
-            "count": 6,
-            "total_gain": 12.4
+            "count": 106,
+            "total_gain": 117.79000000000012
         }
     },
     "growth_pattern": {
         "statistical_reasoning": {
-            "count": 4,
-            "total_gain": 4.83
+            "count": 104,
+            "total_gain": 154.09999999999997
         }
     },
     "decline_pattern": {
         "statistical_reasoning": {
-            "count": 2,
-            "total_gain": 2.27
+            "count": 102,
+            "total_gain": 151.71
         }
     },
     "constant_sequence": {
         "general_reasoning": {
-            "count": 2,
-            "total_gain": 0.29000000000000004
+            "count": 102,
+            "total_gain": 32.940000000000005
         }
     },
     "insufficient_data": {
         "general_reasoning": {
-            "count": 2,
-            "total_gain": 0.29000000000000004
+            "count": 102,
+            "total_gain": 32.940000000000005
+        }
+    },
+    "unknown": {
+        "general_reasoning": {
+            "count": 100,
+            "total_gain": 34.19000000000006
         }
     }
 }
