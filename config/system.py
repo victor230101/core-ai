@@ -1,0 +1,3 @@
+﻿CORE_VERSION = "0.8-TURBO"
+CORE_STAGE = "stable"
+CORE_BRANCH = "main"

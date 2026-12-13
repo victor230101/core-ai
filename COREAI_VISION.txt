@@ -1,0 +1,26 @@
+﻿COREAI VISION
+
+Objetivo:
+
+Criar um núcleo cognitivo capaz de:
+
+1. Observar dados
+2. Detectar padrões
+3. Gerar hipóteses
+4. Avaliar hipóteses
+5. Aprender com erros
+6. Adaptar o próprio raciocínio
+
+O CoreAI não será especializado.
+
+Especializações futuras:
+
+- FinanceAI
+- MathAI
+- ScienceAI
+- ResearchAI
+
+Princípio fundamental:
+
+O CoreAI aprende a pensar melhor.
+Não aprende apenas conhecimento.
