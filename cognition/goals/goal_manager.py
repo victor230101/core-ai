@@ -52,25 +52,63 @@
 
             priority = "alta"
 
-        elif "constante" in text:
+        elif (
+
+            "constante" in text
+
+            or
+
+            "estabilidade" in text
+
+            or
+
+            context == "constant_sequence"
+
+        ):
 
             goal = (
 
-                "Monitorar estado "
+                "Preservar estabilidade "
 
-                "estavel"
+                "e monitorar desvios"
 
             )
 
             priority = "media"
 
-        elif "insuficiente" in text:
+        elif (
+
+            "insuficiente" in text
+
+            or
+
+            context == "insufficient_data"
+
+        ):
 
             goal = (
 
-                "Coletar "
+                "Coletar mais informacoes"
 
-                "mais informacoes"
+            )
+
+            priority = "alta"
+
+        elif (
+
+            context == "unknown"
+
+            or
+
+            text == "unknown"
+
+        ):
+
+            goal = (
+
+                "Descobrir contexto "
+
+                "e reduzir incerteza"
 
             )
 

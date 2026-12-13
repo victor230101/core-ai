@@ -1,0 +1,21 @@
+{
+    "goal_frequency": {
+        "Objetivo indefinido": 600
+    },
+    "plan_frequency": {
+        "('Coletar mais informacoes',)": 600
+    },
+    "strategy_frequency": {
+        "anomaly_reasoning": 100,
+        "statistical_reasoning": 200,
+        "general_reasoning": 300
+    },
+    "context_frequency": {
+        "has_anomaly": 100,
+        "growth_pattern": 100,
+        "decline_pattern": 100,
+        "constant_sequence": 100,
+        "insufficient_data": 100,
+        "general": 100
+    }
+}

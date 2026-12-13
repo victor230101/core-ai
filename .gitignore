@@ -28,3 +28,9 @@ brain/core_backup_pro.py
 *.log
 .DS_Store
 Thumbs.db
+.env
+.env
+
+*.log
+*.tmp
+

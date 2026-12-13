@@ -19,8 +19,11 @@
 
             return {
 
-                "synthesis":
-                None
+                "primary": None,
+
+                "secondary": None,
+
+                "synthesis": None
 
             }
 
@@ -32,42 +35,43 @@
 
             secondary = results[1]
 
-        primary_text = primary[
-            "winner"
-        ]
+        primary_text = primary["winner"]
 
-        if secondary is None:
+        secondary_text = None
 
-            return {
+        if secondary:
 
-                "primary":
-                primary_text,
+            secondary_text = secondary["winner"]
 
-                "secondary":
-                None,
+        fragments = []
 
-                "synthesis":
+        if primary_text:
+
+            fragments.append(
                 primary_text
+            )
 
-            }
+        if secondary_text:
 
-        secondary_text = secondary[
-            "winner"
-        ]
+            fragments.append(
+                secondary_text
+            )
 
-        synthesis = primary_text
+        synthesis = " ; ".join(
+            fragments
+        )
 
         if context == "has_anomaly":
 
             synthesis = (
 
-                "Existe crescimento "
+                "Foi detectado "
 
-                "consistente "
+                "crescimento relevante "
 
-                "interrompido "
+                "com ocorrência "
 
-                "por anomalia."
+                "de anomalia."
 
             )
 
@@ -75,11 +79,11 @@
 
             synthesis = (
 
-                "Existe crescimento "
+                "Os dados indicam "
 
-                "regular "
+                "crescimento consistente "
 
-                "entre os elementos."
+                "e regular."
 
             )
 
@@ -87,9 +91,21 @@
 
             synthesis = (
 
-                "Existe declínio "
+                "Os dados indicam "
 
-                "regular "
+                "declínio consistente "
+
+                "e regular."
+
+            )
+
+        elif context == "constant_sequence":
+
+            synthesis = (
+
+                "Foi identificada "
+
+                "estabilidade "
 
                 "entre os elementos."
 

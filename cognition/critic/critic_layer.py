@@ -4,7 +4,9 @@
 
         self,
 
-        synthesis_result
+        synthesis_result,
+
+        multi_reasoning=None
 
     ):
 
@@ -25,21 +27,17 @@
 
         coverage = 0
 
-        if len(primary) > 0:
+        if primary:
 
             coverage += 1
 
-        if len(secondary) > 0:
+        if secondary:
 
             coverage += 1
-
-        max_points = 2
 
         coverage_ratio = round(
 
-            coverage /
-
-            max_points,
+            coverage / 2,
 
             2
 
@@ -51,13 +49,38 @@
 
             consistency = 0
 
-        score = round(
+        agreement = 0.5
+
+        if multi_reasoning:
+
+            strategies = len(
+
+                multi_reasoning.get(
+                    "results",
+                    []
+                )
+
+            )
+
+            if strategies >= 2:
+
+                agreement = 1.0
+
+        critic_score = round(
 
             (
+
                 coverage_ratio
+
                 +
+
                 consistency
-            ) / 2,
+
+                +
+
+                agreement
+
+            ) / 3,
 
             2
 
@@ -71,7 +94,10 @@
             "consistency":
             consistency,
 
+            "reasoning_agreement":
+            agreement,
+
             "critic_score":
-            score
+            critic_score
 
         }

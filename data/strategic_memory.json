@@ -1,0 +1,11 @@
+﻿{
+    "Identificar e explicar a anomalia": {
+        "count": 3,
+        "best_alignment": 0.87,
+        "best_confidence": 0.95,
+        "best_plan": [
+            "Investigar origem da anomalia",
+            "Medir impacto"
+        ]
+    }
+}

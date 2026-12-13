@@ -1,0 +1,24 @@
+{
+    "goal_frequency": {
+        "Identificar e explicar a anomalia": 200,
+        "Validar e sustentar crescimento": 200,
+        "Reduzir perdas e restaurar estabilidade": 200,
+        "Preservar estabilidade e monitorar desvios": 200,
+        "Coletar mais informacoes": 200,
+        "Descobrir contexto e reduzir incerteza": 200
+    },
+    "plan_frequency": {
+        "('Investigar origem da anomalia', 'Comparar eventos anteriores', 'Medir impacto', 'Validar tendencia de crescimento', 'Projetar crescimento futuro')": 200,
+        "('Validar tendencia de crescimento', 'Projetar crescimento futuro')": 200,
+        "('Identificar causa da queda', 'Definir plano de mitigacao')": 200,
+        "('Coletar mais informacoes',)": 600
+    },
+    "priority_frequency": {
+        "Investigar origem da anomalia": 200,
+        "Validar tendencia de crescimento": 200,
+        "Identificar causa da queda": 200,
+        "Coletar mais informacoes": 600
+    },
+    "unique_goals": 6,
+    "unique_plans": 4
+}
