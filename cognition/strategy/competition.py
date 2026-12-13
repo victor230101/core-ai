@@ -1,36 +1,15 @@
-﻿from cognition.strategy.strategy_memory import StrategyMemory
+﻿class StrategyCompetition:
 
-class StrategyCompetition:
+    def compete(
+        self,
+        strategies
+    ):
 
-    def __init__(self):
-
-        self.memory = StrategyMemory()
-
-    def compete(self,strategies):
-
-        scored = []
+        ranked = []
 
         for strategy in strategies:
 
-            bonus = self.memory.bonus(
-
-                strategy["name"]
-
-            )
-
-            final_score = round(
-
-                strategy["score"]
-
-                +
-
-                bonus,
-
-                2
-
-            )
-
-            scored.append({
+            ranked.append({
 
                 "name":
                 strategy["name"],
@@ -39,16 +18,17 @@ class StrategyCompetition:
                 strategy["score"],
 
                 "memory_bonus":
-                bonus,
+                0,
 
                 "final_score":
-                final_score
+                strategy["score"]
 
             })
 
-        scored.sort(
+        ranked.sort(
 
             key=lambda s:
+
             s["final_score"],
 
             reverse=True
@@ -58,9 +38,9 @@ class StrategyCompetition:
         return {
 
             "winner":
-            scored[0],
+            ranked[0],
 
             "ranking":
-            scored
+            ranked
 
         }
