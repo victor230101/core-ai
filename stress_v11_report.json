@@ -1,0 +1,16 @@
+{
+    "version": "V1.1",
+    "executions": 3000,
+    "total_time": 1.972,
+    "average_time": 0.000657,
+    "throughput": 1521.3,
+    "average_confidence": 0.412,
+    "contexts": {
+        "has_anomaly": 500,
+        "growth_pattern": 500,
+        "decline_pattern": 500,
+        "constant_sequence": 500,
+        "insufficient_data": 500,
+        "unknown": 500
+    }
+}
