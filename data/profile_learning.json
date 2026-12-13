@@ -1,0 +1,14 @@
+{
+    "balanced": {
+        "wins": 10,
+        "total_score": 10.06
+    },
+    "aggressive": {
+        "wins": 1,
+        "total_score": 0.7
+    },
+    "conservative": {
+        "wins": 2,
+        "total_score": 2.05
+    }
+}

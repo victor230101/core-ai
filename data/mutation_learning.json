@@ -1,0 +1,17 @@
+{
+    "Validar evidencias coletadas": {
+        "wins": 2,
+        "losses": 0,
+        "total_gain": 0.28
+    },
+    "Comparar impacto historico": {
+        "wins": 1,
+        "losses": 0,
+        "total_gain": 0.05
+    },
+    "Acao experimental": {
+        "wins": 0,
+        "losses": 1,
+        "total_gain": 0
+    }
+}
