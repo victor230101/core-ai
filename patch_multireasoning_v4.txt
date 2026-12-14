@@ -1,0 +1,55 @@
+﻿# Procure em multi_reasoning.py
+
+final_score = round(
+
+    base_score +
+
+    contextual_bonus +
+
+    context_score,
+
+    2
+
+)
+
+# Substitua por:
+
+ensemble_weight = strategy.get(
+
+    "ensemble_weight",
+
+    1.0
+
+)
+
+drift_penalty = strategy.get(
+
+    "drift_penalty",
+
+    0
+
+)
+
+final_score = round(
+
+    (
+
+        base_score +
+
+        contextual_bonus +
+
+        context_score
+
+    )
+
+    *
+
+    ensemble_weight
+
+    -
+
+    drift_penalty,
+
+    2
+
+)

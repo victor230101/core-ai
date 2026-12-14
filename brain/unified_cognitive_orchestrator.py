@@ -1,14 +1,14 @@
 ﻿from cognition.coordination.state_manager import StateManager
 
 from cognition.coordination.unified_cognitive_chain import UnifiedCognitiveChain
-
 from cognition.coordination.unified_strategic_chain import UnifiedStrategicChain
-
 from cognition.coordination.unified_planning_learning_chain import UnifiedPlanningLearningChain
 
 from cognition.coordination.state_population_layer import StatePopulationLayer
-
 from cognition.coordination.weight_governed_strategy import WeightGovernedStrategy
+from cognition.coordination.cognitive_performance_sync import CognitivePerformanceSync
+
+from cognition.adaptive_intelligence.adaptive_cognitive_feedback_loop import AdaptiveCognitiveFeedbackLoop
 
 from cognition.cache.cognitive_memoization import CognitiveMemoization
 
@@ -18,15 +18,19 @@ class UnifiedCognitiveOrchestrator:
 
         self.memo = CognitiveMemoization()
 
-        self.cognitive = UnifiedCognitiveChain()
-
         self.population = StatePopulationLayer()
 
         self.governed = WeightGovernedStrategy()
 
+        self.cognitive = UnifiedCognitiveChain()
+
         self.strategic = UnifiedStrategicChain()
 
         self.planning = UnifiedPlanningLearningChain()
+
+        self.performance = CognitivePerformanceSync()
+
+        self.feedback = AdaptiveCognitiveFeedbackLoop()
 
     def run(
 
@@ -74,9 +78,17 @@ class UnifiedCognitiveOrchestrator:
 
         state = manager.state
 
-        state = self.population.run(state)
+        state = self.population.run(
 
-        state = self.governed.run(state)
+            state
+
+        )
+
+        state = self.governed.run(
+
+            state
+
+        )
 
         learning_score = (
 
@@ -92,7 +104,9 @@ class UnifiedCognitiveOrchestrator:
 
         profile = (
 
-            state.profile_learning.get(
+            state.profile_learning
+
+            .get(
 
                 "top",
 
@@ -112,7 +126,9 @@ class UnifiedCognitiveOrchestrator:
 
         mutation = (
 
-            state.mutation_learning.get(
+            state.mutation_learning
+
+            .get(
 
                 "top",
 
@@ -164,21 +180,57 @@ class UnifiedCognitiveOrchestrator:
 
         )
 
-        if cached:
+        if cached is not None:
 
             cached["cache_hit"] = True
 
             return cached
 
-        state = self.cognitive.run(state)
+        state = self.cognitive.run(
 
-        state = self.strategic.run(state)
+            state
 
-        state = self.planning.run(state)
+        )
 
-        state = self.population.run(state)
+        state = self.strategic.run(
 
-        state = self.governed.run(state)
+            state
+
+        )
+
+        state = self.planning.run(
+
+            state
+
+        )
+
+        state = self.population.run(
+
+            state
+
+        )
+
+        state = self.governed.run(
+
+            state
+
+        )
+
+        state = self.performance.run(
+
+            state
+
+        )
+
+        #
+        # Adaptive Intelligence Loop
+        #
+
+        state = self.feedback.run(
+
+            state
+
+        )
 
         result = state.export()
 

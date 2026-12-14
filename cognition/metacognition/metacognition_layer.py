@@ -6,75 +6,125 @@
 
         winner,
 
-        multi_reasoning,
+        reasoning,
 
         context,
 
-        confidence
+        confidence,
+
+        synthesis=None,
+
+        critic=None
 
     ):
 
-        alternatives = []
+        runner_up = reasoning.get(
 
-        for item in multi_reasoning.get(
-            "results",
-            []
-        ):
-
-            if item["strategy"] != winner["strategy"]:
-
-                alternatives.append({
-
-                    "strategy":
-                    item["strategy"],
-
-                    "hypothesis":
-                    item["winner"],
-
-                    "score":
-                    item["final_score"]
-
-                })
-
-        reason = (
-
-            f"Estrategia "
-
-            f"{winner['strategy']} "
-
-            f"obteve melhor "
-
-            f"pontuacao "
-
-            f"no contexto "
-
-            f"{context}."
+            "runner_up"
 
         )
 
-        why_not = []
+        margin = reasoning.get(
 
-        for alternative in alternatives:
+            "decision_margin",
 
-            why_not.append(
+            0
 
-                f"{alternative['strategy']} "
+        )
 
-                f"teve score menor "
+        confidence_gap = reasoning.get(
 
-                f"({alternative['score']})."
+            "confidence_gap",
+
+            0
+
+        )
+
+        quality = reasoning.get(
+
+            "decision_quality",
+
+            "unknown"
+
+        )
+
+        conflicts = []
+
+        questions = []
+
+        uncertainty = 0
+
+        risk = 0
+
+        novelty = 0
+
+        if synthesis:
+
+            conflicts = synthesis.get(
+
+                "conflicts",
+
+                []
 
             )
+
+            questions = synthesis.get(
+
+                "open_questions",
+
+                []
+
+            )
+
+        if critic:
+
+            uncertainty = critic.get(
+
+                "uncertainty_score",
+
+                0
+
+            )
+
+            risk = critic.get(
+
+                "risk_score",
+
+                0
+
+            )
+
+            novelty = critic.get(
+
+                "novelty_score",
+
+                0
+
+            )
+
+        next_information = None
+
+        if questions:
+
+            next_information = questions[0]
 
         return {
 
             "decision":
 
-            winner["winner"],
+            winner.get(
+
+                "winner"
+
+            ),
 
             "winner_strategy":
 
-            winner["strategy"],
+            winner.get(
+
+                "strategy"
+
+            ),
 
             "confidence":
 
@@ -84,16 +134,60 @@
 
             context,
 
+            "decision_quality":
+
+            quality,
+
+            "decision_margin":
+
+            margin,
+
+            "confidence_gap":
+
+            confidence_gap,
+
+            "alternative":
+
+            runner_up,
+
+            "conflicts":
+
+            conflicts,
+
+            "unknowns":
+
+            questions,
+
+            "next_information":
+
+            next_information,
+
+            "uncertainty_score":
+
+            uncertainty,
+
+            "risk_score":
+
+            risk,
+
+            "novelty_score":
+
+            novelty,
+
             "reason":
 
-            reason,
+            (
 
-            "alternatives":
+                f"Estrategia "
 
-            alternatives,
+                f"{winner.get('strategy')} "
 
-            "why_not":
+                f"obteve melhor pontuacao "
 
-            why_not
+                f"para o contexto "
+
+                f"{context}."
+
+            )
 
         }

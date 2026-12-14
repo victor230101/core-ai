@@ -1,6 +1,6 @@
 ﻿{
     "Identificar e explicar a anomalia": {
-        "count": 5020,
+        "count": 5028,
         "best_alignment": 0.91,
         "best_confidence": 0.96,
         "best_plan": [
@@ -9,7 +9,7 @@
         ]
     },
     "Validar e sustentar crescimento": {
-        "count": 5000,
+        "count": 5001,
         "best_alignment": 0.91,
         "best_confidence": 0.94,
         "best_plan": [
@@ -19,7 +19,7 @@
         ]
     },
     "Reduzir perdas e restaurar estabilidade": {
-        "count": 5000,
+        "count": 5001,
         "best_alignment": 0.91,
         "best_confidence": 0.94,
         "best_plan": [
@@ -39,7 +39,7 @@
         ]
     },
     "Coletar mais informacoes": {
-        "count": 5000,
+        "count": 5001,
         "best_alignment": 0.91,
         "best_confidence": 0.94,
         "best_plan": [
@@ -59,7 +59,7 @@
         ]
     },
     "Explicar crescimento com anomalia": {
-        "count": 1000,
+        "count": 1001,
         "best_alignment": 0.91,
         "best_confidence": 0.94,
         "best_plan": [
@@ -90,6 +90,266 @@
     },
     "Resolver comportamento imprevisivel": {
         "count": 1000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Preservar estabilidade": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Descobrir contexto": {
+        "count": 2,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Responder a comportamento imprevisivel": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Mitigar risco": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Buscar oportunidades": {
+        "count": 2,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Resolver objetivos conflitantes": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Maximizar vantagem competitiva": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Identificar anomalia": {
+        "count": 2,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Validar crescimento": {
+        "count": 3,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Analisar estrutura": {
+        "count": 3,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Crescimento com anomalia": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Estrutura com anomalia": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Contexto ambíguo": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Comportamento imprevisível": {
+        "count": 2,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Investigar anomalia": {
+        "count": 13,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Analisar crescimento e anomalia": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Resolver contexto ambíguo": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Mistura crescimento/anomalia": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Estrutura e anomalia": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Caso ambíguo": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Contexto desconhecido": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Mitigar riscos": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Resolver conflito": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Maximizar vantagem": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Dados insuficientes": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Dados contraditórios": {
+        "count": 1,
         "best_alignment": 0.91,
         "best_confidence": 0.94,
         "best_plan": [

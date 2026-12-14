@@ -1,0 +1,200 @@
+﻿from cognition.reasoning.multi_reasoning import MultiReasoning
+from cognition.synthesis.synthesis_layer import CognitiveSynthesis
+from cognition.critic.critic_layer import CognitiveCritic
+from cognition.metacognition.metacognition_layer import MetacognitionLayer
+from cognition.adaptive_intelligence.cognitive_ensemble import CognitiveEnsemble
+from cognition.adaptive_intelligence.ensemble_reasoning_layer import EnsembleReasoningLayer
+
+class UnifiedCognitiveChain:
+
+    def __init__(self):
+
+        self.reasoning = MultiReasoning()
+
+        self.synthesis = CognitiveSynthesis()
+
+        self.critic = CognitiveCritic()
+
+        self.meta = MetacognitionLayer()
+
+        self.ensemble = CognitiveEnsemble()
+
+        self.ensemble_reasoning = EnsembleReasoningLayer()
+
+    def run(
+
+        self,
+
+        state
+
+    ):
+
+        hypotheses = [
+
+            "Existe possivel anomalia.",
+
+            "Existe tendencia de crescimento.",
+
+            "Existe regularidade entre elementos."
+
+        ]
+
+        ensemble = self.ensemble.build(
+
+            state.context
+
+        )
+
+        strategies = []
+
+        if len(ensemble) == 0:
+
+            strategies = [
+
+                {
+
+                    "name":
+
+                    "anomaly_reasoning",
+
+                    "score":
+
+                    5
+
+                },
+
+                {
+
+                    "name":
+
+                    "statistical_reasoning",
+
+                    "score":
+
+                    4
+
+                },
+
+                {
+
+                    "name":
+
+                    "structural_reasoning",
+
+                    "score":
+
+                    3
+
+                }
+
+            ]
+
+        else:
+
+            for item in ensemble:
+
+                strategies.append({
+
+                    "name":
+
+                    item["strategy"],
+
+                    "score":
+
+                    round(
+
+                        item["weight"] * 10,
+
+                        2
+
+                    )
+
+                })
+
+        reasoning = self.reasoning.evaluate(
+
+            hypotheses,
+
+            {
+
+                "strategies":
+
+                strategies
+
+            },
+
+            max(
+
+                state.final_confidence,
+
+                0.5
+
+            )
+
+        )
+
+        ensemble_reasoning = (
+
+            self.ensemble_reasoning.evaluate(
+
+                reasoning,
+
+                ensemble
+
+            )
+
+        )
+
+        synthesis = self.synthesis.synthesize(
+
+            reasoning,
+
+            state.context
+
+        )
+
+        critic = self.critic.evaluate(
+
+            synthesis,
+
+            reasoning
+
+        )
+
+        meta = self.meta.explain(
+
+            reasoning["winner"],
+
+            reasoning,
+
+            state.context,
+
+            state.final_confidence,
+
+            synthesis,
+
+            critic
+
+        )
+
+        state.reasoning = reasoning
+
+        state.synthesis = synthesis
+
+        state.critic = critic
+
+        state.metacognition = meta
+
+        state.metadata["ensemble_reasoning"] = (
+
+            ensemble_reasoning
+
+        )
+
+        state.metadata["cognitive_ensemble"] = (
+
+            ensemble
+
+        )
+
+        return state

@@ -1,0 +1,73 @@
+﻿# Procure no evaluate() por:
+
+final_score = round(
+
+    base_score +
+
+    contextual_bonus,
+
+    2
+
+)
+
+# Substitua por:
+
+context_bonus = 0
+
+if strategy_name == "anomaly_reasoning":
+
+    for h in hypotheses:
+
+        if "anomalia" in h.lower():
+
+            context_bonus += 5
+
+if strategy_name == "statistical_reasoning":
+
+    for h in hypotheses:
+
+        text = h.lower()
+
+        if (
+
+            "crescimento" in text
+
+            or
+
+            "queda" in text
+
+            or
+
+            "aritmetica" in text
+
+        ):
+
+            context_bonus += 5
+
+if strategy_name == "structural_reasoning":
+
+    for h in hypotheses:
+
+        if (
+
+            "regularidade" in h.lower()
+
+            or
+
+            "constante" in h.lower()
+
+        ):
+
+            context_bonus += 5
+
+final_score = round(
+
+    base_score +
+
+    contextual_bonus +
+
+    context_bonus,
+
+    2
+
+)

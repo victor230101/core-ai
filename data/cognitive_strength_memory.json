@@ -1,0 +1,14 @@
+{
+    "anomaly_reasoning": {
+        "strength": 0.477,
+        "last_update": 1797263981.6876013
+    },
+    "statistical_reasoning": {
+        "strength": 0.232,
+        "last_update": 1797263801.6731298
+    },
+    "structural_reasoning": {
+        "strength": 0.8,
+        "last_update": 1797263981.6923335
+    }
+}}

@@ -1,0 +1,61 @@
+﻿# Procure em unified_cognitive_chain.py
+
+for item in ensemble:
+
+    strategies.append({
+
+        "name":
+
+        item["strategy"],
+
+        "score":
+
+        round(
+
+            item["weight"] * 10,
+
+            2
+
+        )
+
+    })
+
+# Substitua por:
+
+for item in ensemble:
+
+    drift_penalty = 0
+
+    if item["strength"] < 0.30:
+
+        drift_penalty = 2
+
+    elif item["strength"] < 0.50:
+
+        drift_penalty = 1
+
+    strategies.append({
+
+        "name":
+
+        item["strategy"],
+
+        "score":
+
+        round(
+
+            item["weight"] * 10,
+
+            2
+
+        ),
+
+        "ensemble_weight":
+
+        item["weight"],
+
+        "drift_penalty":
+
+        drift_penalty
+
+    })

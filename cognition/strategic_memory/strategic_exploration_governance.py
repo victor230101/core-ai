@@ -22,52 +22,194 @@ class StrategicExplorationGovernance:
 
             }
 
-        if weights is None:
+        total_wins = sum(
 
-            weights = {
+            p.get(
 
-                "best_profile": 0.70,
+                "wins",
 
-                "second_profile": 0.20,
+                0
 
-                "third_profile": 0.10
+            )
 
-            }
+            for p in ranking
 
-        roll = random.random()
+        )
 
-        first = 0
-        second = min(1,len(ranking)-1)
-        third = min(2,len(ranking)-1)
+        scored = []
 
-        if roll < weights["best_profile"]:
+        for item in ranking:
 
-            idx = first
+            wins = item.get(
 
-        elif roll < (
+                "wins",
 
-            weights["best_profile"]
+                0
 
-            +
+            )
 
-            weights["second_profile"]
+            share = 0
 
-        ):
+            if total_wins > 0:
 
-            idx = second
+                share = wins / total_wins
+
+            score = item.get(
+
+                "average_score",
+
+                0
+
+            )
+
+            #
+            # Anti-monopólio
+            #
+
+            dominance_penalty = (
+
+                share * 0.50
+
+            )
+
+            #
+            # Bônus de exploração
+            #
+
+            exploration_bonus = (
+
+                1 - share
+
+            ) * 0.30
+
+            adjusted_score = (
+
+                score
+
+                -
+
+                dominance_penalty
+
+                +
+
+                exploration_bonus
+
+            )
+
+            scored.append({
+
+                "profile":
+
+                item["profile"],
+
+                "wins":
+
+                wins,
+
+                "share":
+
+                round(
+
+                    share,
+
+                    3
+
+                ),
+
+                "adjusted_score":
+
+                round(
+
+                    adjusted_score,
+
+                    3
+
+                )
+
+            })
+
+        scored.sort(
+
+            key=lambda x:
+
+            x["adjusted_score"],
+
+            reverse=True
+
+        )
+
+        #
+        # distribuição governada
+        #
+
+        if weights:
+
+            roll = random.random()
+
+            best = weights.get(
+
+                "best_profile",
+
+                0.70
+
+            )
+
+            second = weights.get(
+
+                "second_profile",
+
+                0.20
+
+            )
+
+            if roll < best:
+
+                idx = 0
+
+            elif roll < (
+
+                best
+
+                +
+
+                second
+
+            ):
+
+                idx = min(
+
+                    1,
+
+                    len(scored)-1
+
+                )
+
+            else:
+
+                idx = min(
+
+                    2,
+
+                    len(scored)-1
+
+                )
 
         else:
 
-            idx = third
+            idx = 0
 
         return {
 
             "selected":
 
-            ranking[idx]["profile"],
+            scored[idx]["profile"],
 
             "score":
 
-            ranking[idx]["average_score"]
+            scored[idx]["adjusted_score"],
+
+            "ranking":
+
+            scored
 
         }

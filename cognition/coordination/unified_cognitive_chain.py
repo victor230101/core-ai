@@ -6,6 +6,10 @@ from cognition.critic.critic_layer import CognitiveCritic
 
 from cognition.metacognition.metacognition_layer import MetacognitionLayer
 
+from cognition.adaptive_intelligence.cognitive_ensemble import CognitiveEnsemble
+
+from cognition.adaptive_intelligence.ensemble_reasoning_layer import EnsembleReasoningLayer
+
 class UnifiedCognitiveChain:
 
     def __init__(self):
@@ -17,6 +21,10 @@ class UnifiedCognitiveChain:
         self.critic = CognitiveCritic()
 
         self.meta = MetacognitionLayer()
+
+        self.ensemble = CognitiveEnsemble()
+
+        self.ensemble_reasoning = EnsembleReasoningLayer()
 
     def run(
 
@@ -36,16 +44,26 @@ class UnifiedCognitiveChain:
 
         ]
 
-        strategies = {
+        ensemble = self.ensemble.build(
 
-            "strategies":[
+            state.context
+
+        )
+
+        strategies = []
+
+        if len(ensemble) == 0:
+
+            strategies = [
 
                 {
 
                     "name":
+
                     "anomaly_reasoning",
 
                     "score":
+
                     5
 
                 },
@@ -53,9 +71,11 @@ class UnifiedCognitiveChain:
                 {
 
                     "name":
+
                     "statistical_reasoning",
 
                     "score":
+
                     4
 
                 },
@@ -63,22 +83,68 @@ class UnifiedCognitiveChain:
                 {
 
                     "name":
+
                     "structural_reasoning",
 
                     "score":
+
                     3
 
                 }
 
             ]
 
-        }
+        else:
+
+            for item in ensemble:
+
+                drift_penalty = 0
+
+                if item["strength"] < 0.30:
+
+                    drift_penalty = 2
+
+                elif item["strength"] < 0.50:
+
+                    drift_penalty = 1
+
+                strategies.append({
+
+                    "name":
+
+                    item["strategy"],
+
+                    "score":
+
+                    round(
+
+                        item["weight"] * 10,
+
+                        2
+
+                    ),
+
+                    "ensemble_weight":
+
+                    item["weight"],
+
+                    "drift_penalty":
+
+                    drift_penalty
+
+                })
 
         reasoning = self.reasoning.evaluate(
 
             hypotheses,
 
-            strategies,
+            {
+
+                "strategies":
+
+                strategies
+
+            },
 
             max(
 
@@ -90,11 +156,25 @@ class UnifiedCognitiveChain:
 
         )
 
+        ensemble_reasoning = (
+
+            self.ensemble_reasoning.evaluate(
+
+                reasoning,
+
+                ensemble
+
+            )
+
+        )
+
         synthesis = self.synthesis.synthesize(
 
             reasoning,
 
-            state.context
+            state.context,
+
+            ensemble
 
         )
 
@@ -114,7 +194,11 @@ class UnifiedCognitiveChain:
 
             state.context,
 
-            state.final_confidence
+            state.final_confidence,
+
+            synthesis,
+
+            critic
 
         )
 
@@ -125,5 +209,9 @@ class UnifiedCognitiveChain:
         state.critic = critic
 
         state.metacognition = meta
+
+        state.metadata["ensemble_reasoning"] = ensemble_reasoning
+
+        state.metadata["cognitive_ensemble"] = ensemble
 
         return state

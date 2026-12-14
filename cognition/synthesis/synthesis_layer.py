@@ -4,122 +4,128 @@
 
         self,
 
-        multi_reasoning,
+        reasoning,
 
-        context
+        context,
+
+        ensemble=None
 
     ):
 
-        results = multi_reasoning.get(
-            "results",
-            []
+        winner = reasoning.get(
+
+            "winner",
+
+            {}
+
         )
 
-        if len(results) == 0:
+        runner_up = reasoning.get(
 
-            return {
+            "runner_up"
 
-                "primary": None,
+        )
 
-                "secondary": None,
+        primary = winner.get(
 
-                "synthesis": None
+            "winner",
 
-            }
+            "Sem conclusao"
 
-        primary = results[0]
+        )
 
-        secondary = None
+        secondary = ""
 
-        if len(results) > 1:
+        if runner_up:
 
-            secondary = results[1]
+            secondary = (
 
-        primary_text = primary["winner"]
+                runner_up.get(
 
-        secondary_text = None
+                    "winner",
+
+                    ""
+
+                )
+
+            )
+
+        synthesis = primary
 
         if secondary:
 
-            secondary_text = secondary["winner"]
-
-        fragments = []
-
-        if primary_text:
-
-            fragments.append(
-                primary_text
-            )
-
-        if secondary_text:
-
-            fragments.append(
-                secondary_text
-            )
-
-        synthesis = " ; ".join(
-            fragments
-        )
-
-        if context == "has_anomaly":
-
             synthesis = (
 
-                "Foi detectado "
+                f"{primary} "
 
-                "crescimento relevante "
+                f"Considerando tambem: "
 
-                "com ocorrência "
-
-                "de anomalia."
+                f"{secondary}"
 
             )
 
-        elif context == "growth_pattern":
+        weighted_view = []
 
-            synthesis = (
+        if ensemble:
 
-                "Os dados indicam "
+            for item in ensemble:
 
-                "crescimento consistente "
+                weighted_view.append({
 
-                "e regular."
+                    "strategy":
 
-            )
+                    item["strategy"],
 
-        elif context == "decline_pattern":
+                    "weight":
 
-            synthesis = (
+                    item["weight"]
 
-                "Os dados indicam "
+                })
 
-                "declínio consistente "
+        collective_synthesis = synthesis
 
-                "e regular."
+        if len(weighted_view) > 1:
 
-            )
+            collective_synthesis = (
 
-        elif context == "constant_sequence":
+                "Sintese composta por "
 
-            synthesis = (
+                +
 
-                "Foi identificada "
+                ", ".join(
 
-                "estabilidade "
+                    [
 
-                "entre os elementos."
+                        f"{x['strategy']} ({x['weight']})"
+
+                        for x in weighted_view
+
+                    ]
+
+                )
 
             )
 
         return {
 
             "primary":
-            primary_text,
+
+            primary,
 
             "secondary":
-            secondary_text,
+
+            secondary,
 
             "synthesis":
-            synthesis
+
+            synthesis,
+
+            "ensemble_synthesis":
+
+            collective_synthesis,
+
+            "ensemble":
+
+            weighted_view
 
         }
