@@ -1,0 +1,46 @@
+{
+    "matches": [
+        {
+            "strategy_a": "anomaly_reasoning_v1",
+            "strategy_b": "anomaly_reasoning_v2",
+            "score_a": 0.81,
+            "score_b": 0.87,
+            "winner": "anomaly_reasoning_v2"
+        },
+        {
+            "strategy_a": "statistical_reasoning_v1",
+            "strategy_b": "statistical_reasoning_v2",
+            "score_a": 0.73,
+            "score_b": 0.69,
+            "winner": "statistical_reasoning_v1"
+        },
+        {
+            "strategy_a": "structural_reasoning_v1",
+            "strategy_b": "structural_reasoning_v2",
+            "score_a": 0.75,
+            "score_b": 0.92,
+            "winner": "structural_reasoning_v2"
+        },
+        {
+            "strategy_a": "anomaly_reasoning_v1",
+            "strategy_b": "anomaly_reasoning_v2",
+            "score_a": 0.75,
+            "score_b": 1.0185,
+            "winner": "anomaly_reasoning_v2"
+        },
+        {
+            "strategy_a": "statistical_reasoning_v1",
+            "strategy_b": "statistical_reasoning_v2",
+            "score_a": 0.75,
+            "score_b": 0.9047499999999999,
+            "winner": "statistical_reasoning_v2"
+        },
+        {
+            "strategy_a": "structural_reasoning_v1",
+            "strategy_b": "structural_reasoning_v2",
+            "score_a": 0.75,
+            "score_b": 1.00525,
+            "winner": "structural_reasoning_v2"
+        }
+    ]
+}

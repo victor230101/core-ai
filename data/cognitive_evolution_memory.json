@@ -1,0 +1,91 @@
+{
+    "cycles": [
+        {
+            "base_strategy": "anomaly_reasoning",
+            "mutation": {
+                "strategy": "anomaly_reasoning_v2",
+                "parent": "anomaly_reasoning",
+                "generation": 2,
+                "confidence_weight": 0.969,
+                "context_weight": 1.064,
+                "ensemble_weight": 0.929,
+                "drift_sensitivity": 1.112
+            },
+            "winner": "anomaly_reasoning_v2",
+            "promotion_state": {
+                "promotions": [
+                    {
+                        "strategy": "anomaly_reasoning_v2",
+                        "win_rate": 0.8649,
+                        "decision": "promoted"
+                    }
+                ],
+                "rejections": [
+                    {
+                        "strategy": "statistical_reasoning_v2",
+                        "win_rate": 0.1481,
+                        "decision": "rejected"
+                    }
+                ]
+            }
+        },
+        {
+            "base_strategy": "statistical_reasoning",
+            "mutation": {
+                "strategy": "statistical_reasoning_v2",
+                "parent": "statistical_reasoning",
+                "generation": 2,
+                "confidence_weight": 0.817,
+                "context_weight": 0.911,
+                "ensemble_weight": 0.943,
+                "drift_sensitivity": 0.948
+            },
+            "winner": "statistical_reasoning_v2",
+            "promotion_state": {
+                "promotions": [
+                    {
+                        "strategy": "anomaly_reasoning_v2",
+                        "win_rate": 0.8649,
+                        "decision": "promoted"
+                    }
+                ],
+                "rejections": [
+                    {
+                        "strategy": "statistical_reasoning_v2",
+                        "win_rate": 0.1786,
+                        "decision": "rejected"
+                    }
+                ]
+            }
+        },
+        {
+            "base_strategy": "structural_reasoning",
+            "mutation": {
+                "strategy": "structural_reasoning_v2",
+                "parent": "structural_reasoning",
+                "generation": 2,
+                "confidence_weight": 1.052,
+                "context_weight": 1.16,
+                "ensemble_weight": 0.846,
+                "drift_sensitivity": 0.963
+            },
+            "winner": "structural_reasoning_v2",
+            "promotion_state": {
+                "promotions": [
+                    {
+                        "strategy": "anomaly_reasoning_v2",
+                        "win_rate": 0.8649,
+                        "decision": "promoted"
+                    }
+                ],
+                "rejections": [
+                    {
+                        "strategy": "statistical_reasoning_v2",
+                        "win_rate": 0.1786,
+                        "decision": "rejected"
+                    }
+                ]
+            }
+        }
+    ]
+}

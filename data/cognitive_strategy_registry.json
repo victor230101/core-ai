@@ -1,0 +1,38 @@
+{
+    "anomaly_reasoning_v1": {
+        "generation": 1,
+        "wins": 2,
+        "losses": 2,
+        "promotions": 0
+    },
+    "statistical_reasoning_v1": {
+        "generation": 1,
+        "wins": 1,
+        "losses": 2,
+        "promotions": 0
+    },
+    "structural_reasoning_v1": {
+        "generation": 1,
+        "wins": 0,
+        "losses": 2,
+        "promotions": 0
+    },
+    "anomaly_reasoning_v2": {
+        "generation": 1,
+        "wins": 32,
+        "losses": 5,
+        "promotions": 4
+    },
+    "statistical_reasoning_v2": {
+        "generation": 1,
+        "wins": 5,
+        "losses": 23,
+        "promotions": 0
+    },
+    "structural_reasoning_v2": {
+        "generation": 1,
+        "wins": 2,
+        "losses": 0,
+        "promotions": 0
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "promotions": [
+        {
+            "strategy": "anomaly_reasoning_v2",
+            "win_rate": 0.8649,
+            "decision": "promoted"
+        }
+    ],
+    "rejections": [
+        {
+            "strategy": "statistical_reasoning_v2",
+            "win_rate": 0.1786,
+            "decision": "rejected"
+        }
+    ]
+}
