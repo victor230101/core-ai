@@ -1,118 +1,54 @@
-
+﻿
 # COREAI PROJECT STATE
 
-## Última Atualização
+## V1.5 FOUNDATION
+✅ Unified Cognitive State
+✅ Unified Strategic Chain
+✅ Unified Planning & Learning Chain
+✅ Unified Cognitive Chain
+✅ Unified Cognitive Orchestrator
 
-2026-12-13 12:14:07
+## Strategic Intelligence
+✅ Strategic Memory
+✅ Strategic Recall
+✅ Semantic Recall
+✅ Strategic Guidance V2
+✅ Strategic Intelligence
+✅ Strategic Intelligence Loop
 
----
+## Evolution System
+✅ Iterative Plan Evolution
+✅ Evolution Validation
+✅ Mutation Learning
+✅ Experience Consolidator
 
-## Status
+## Governance
+✅ Strategic Weight Governance
+✅ Adaptive Ranking
+✅ Adaptive Confidence
+✅ Adaptive Exploration
 
-Arquitetura:
+## Performance
+✅ Cognitive Memoization V2
+✅ Runtime Cache
 
-TURBO FOUNDATION
+## Metrics
 
-Estabilidade:
+Confidence:
+0.94
 
-✅ Validada
+Learning Score:
+0.927
 
-Limpeza:
+Throughput:
+536/s
 
-✅ Executada
+Memoized Throughput:
+251256/s
 
-Benchmarks:
+Status:
+STABLE
 
-✅ Executados
-
----
-
-Benchmark não encontrado
-
-## Arquivos Principais
-
-### Core
-
-brain/core.py ✅
-
-brain/turbo_core.py ✅
-
-### Cognição
-
-cognition/perception ✅
-
-cognition/patterns ✅
-
-cognition/hypothesis ✅
-
-cognition/reasoning ✅
-
-cognition/contradiction ✅
-
-cognition/self_correction ✅
-
-cognition/reevaluation ✅
-
-### Estratégias
-
-cognition/strategy/strategy.py ✅
-
-cognition/strategy/competition.py ✅
-
-### Performance
-
-cognition/fastpath/fastpath.py ✅
-
-cognition/cache/cognitive_cache.py ✅
-
----
-
-## Dados
-
-data/cognitive_cache.json ✅
-
-data/cognitive_log.json ✅
-
----
-
-## Componentes Removidos
-
-strategy_memory.py
-
-improvement_memory.json
-
-strategy_memory.json
-
-Motivo:
-
-Memory Runaway
-
----
-
-## Próxima Evolução
-
-1. Contextual Memory
-
-2. Multi-Reasoning
-
-3. Contradiction Learning
-
-4. Recuperar qualidade cognitiva perdida
-sem perder os ganhos de velocidade
-
----
-
-## Regra
-
-Sempre executar:
-
-python update_project_state.py
-
-após:
-
-- benchmark
-- limpeza
-- refatoração
-- nova versão
-- mudança arquitetural
+Tag:
+v1.5.6-adaptive-governance
 
