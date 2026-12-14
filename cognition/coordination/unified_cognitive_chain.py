@@ -1,4 +1,4 @@
-﻿from cognition.reasoning.multi_reasoning import MultiReasoning
+from cognition.reasoning.multi_reasoning import MultiReasoning
 
 from cognition.synthesis.synthesis_layer import CognitiveSynthesis
 
@@ -34,15 +34,53 @@ class UnifiedCognitiveChain:
 
     ):
 
-        hypotheses = [
+        if "anomaly" in state.context:
 
-            "Existe possivel anomalia.",
+            hypotheses = [
+                "Existe possivel anomalia."
+            ]
 
-            "Existe tendencia de crescimento.",
+        elif "growth" in state.context:
 
-            "Existe regularidade entre elementos."
+            hypotheses = [
+                "Existe tendencia de crescimento."
+            ]
 
-        ]
+        elif (
+            "structure" in state.context
+            or
+            "constant" in state.context
+        ):
+
+            hypotheses = [
+                "Existe regularidade entre elementos."
+            ]
+
+        elif "ambiguous" in state.context:
+
+            hypotheses = [
+                "Existem multiplas interpretacoes possiveis."
+            ]
+
+        elif "low_information" in state.context:
+
+            hypotheses = [
+                "Existem poucos dados disponiveis."
+            ]
+
+        elif "chaotic" in state.context:
+
+            hypotheses = [
+                "Existe comportamento imprevisivel."
+            ]
+
+        else:
+
+            hypotheses = [
+                "Existe possivel anomalia.",
+                "Existe tendencia de crescimento.",
+                "Existe regularidade entre elementos."
+            ]
 
         ensemble = self.ensemble.build(
 
@@ -215,3 +253,4 @@ class UnifiedCognitiveChain:
         state.metadata["cognitive_ensemble"] = ensemble
 
         return state
+

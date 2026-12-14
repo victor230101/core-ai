@@ -1,109 +1,55 @@
-﻿import json
-import os
-import time
+﻿import time
+
+from cognition.storage.safe_json_store import SafeJsonStore
+
 
 class CognitiveStrengthMemory:
 
     def __init__(self):
 
-        self.file = "data/cognitive_strength_memory.json"
-
-        if not os.path.exists(self.file):
-
-            with open(
-
-                self.file,
-
-                "w",
-
-                encoding="utf-8"
-
-            ) as f:
-
-                json.dump({},f)
+        self.store = SafeJsonStore(
+            "data/cognitive_strength_memory.json"
+        )
 
     def load(self):
 
-        with open(
-
-            self.file,
-
-            "r",
-
-            encoding="utf-8"
-
-        ) as f:
-
-            return json.load(f)
+        return self.store.read()
 
     def save(
-
         self,
-
         data
-
     ):
 
-        with open(
-
-            self.file,
-
-            "w",
-
-            encoding="utf-8"
-
-        ) as f:
-
-            json.dump(
-
-                data,
-
-                f,
-
-                indent=4,
-
-                ensure_ascii=False
-
-            )
+        self.store.write(
+            data
+        )
 
     def update(
-
         self,
-
         strategy,
-
         strength
-
     ):
 
         data = self.load()
 
         data[strategy] = {
 
-            "strength":
-
-            round(
-
+            "strength": round(
                 strength,
-
                 3
-
             ),
 
             "last_update":
-
             time.time()
-
         }
 
-        self.save(data)
+        self.save(
+            data
+        )
 
     def score(
-
         self,
-
         strategy
-
     ):
 
         data = self.load()
@@ -115,52 +61,33 @@ class CognitiveStrengthMemory:
         item = data[strategy]
 
         strength = item.get(
-
             "strength",
-
             1.0
-
         )
 
         last_update = item.get(
-
             "last_update",
-
             time.time()
-
         )
 
         age_days = (
-
             time.time()
-
-            - last_update
-
+            -
+            last_update
         ) / 86400
 
         decay = min(
-
             age_days * 0.005,
-
             0.35
-
         )
 
-        decayed_strength = round(
-
+        return round(
             max(
-
                 strength * (1 - decay),
-
                 0.10
-
             ),
-
             3
-
         )
-
-        return decayed_strength
 
     def ranking(self):
 
@@ -173,27 +100,18 @@ class CognitiveStrengthMemory:
             result.append({
 
                 "strategy":
-
                 strategy,
 
                 "strength":
-
                 self.score(
-
                     strategy
-
                 )
-
             })
 
         result.sort(
-
             key=lambda x:
-
             x["strength"],
-
             reverse=True
-
         )
 
         return result

@@ -1,198 +1,114 @@
 {
+    "growth_pattern": {
+        "anomaly_reasoning": {
+            "observations": 12,
+            "strength_total": 8.582
+        },
+        "statistical_reasoning": {
+            "observations": 12,
+            "strength_total": 6.6160000000000005
+        },
+        "structural_reasoning": {
+            "observations": 12,
+            "strength_total": 3.549000000000001
+        }
+    },
     "has_anomaly": {
         "anomaly_reasoning": {
-            "observations": 9,
-            "strength_total": 5.4990000000000006
+            "observations": 7,
+            "strength_total": 5.3999999999999995
         },
         "statistical_reasoning": {
-            "observations": 4,
-            "strength_total": 2.351
+            "observations": 7,
+            "strength_total": 3.505
         },
         "structural_reasoning": {
-            "observations": 8,
-            "strength_total": 5.957
+            "observations": 7,
+            "strength_total": 2.012
         }
     },
-    "growth_pattern": {
-        "statistical_reasoning": {
-            "observations": 2,
-            "strength_total": 1.3239999999999998
-        },
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.615
-        },
+    "chaotic": {
         "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.426
-        }
-    },
-    "constant_sequence": {
-        "structural_reasoning": {
-            "observations": 2,
-            "strength_total": 1.417
+            "observations": 11,
+            "strength_total": 8.192000000000002
         },
         "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.548
+            "observations": 11,
+            "strength_total": 5.212
         },
-        "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.367
+        "structural_reasoning": {
+            "observations": 11,
+            "strength_total": 2.935
         }
     },
     "mixed_growth_anomaly": {
         "anomaly_reasoning": {
-            "observations": 2,
-            "strength_total": 1.241
-        },
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.614
+            "observations": 11,
+            "strength_total": 8.068
         },
         "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.454
+            "observations": 11,
+            "strength_total": 5.262000000000001
+        },
+        "structural_reasoning": {
+            "observations": 11,
+            "strength_total": 2.943
+        }
+    },
+    "constant_sequence": {
+        "anomaly_reasoning": {
+            "observations": 11,
+            "strength_total": 7.802999999999999
+        },
+        "statistical_reasoning": {
+            "observations": 11,
+            "strength_total": 5.335000000000001
+        },
+        "structural_reasoning": {
+            "observations": 11,
+            "strength_total": 3.0869999999999997
+        }
+    },
+    "low_information": {
+        "anomaly_reasoning": {
+            "observations": 11,
+            "strength_total": 8.254999999999999
+        },
+        "statistical_reasoning": {
+            "observations": 11,
+            "strength_total": 5.068
+        },
+        "structural_reasoning": {
+            "observations": 11,
+            "strength_total": 2.58
         }
     },
     "ambiguous_case": {
         "anomaly_reasoning": {
-            "observations": 2,
-            "strength_total": 1.327
-        },
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.613
+            "observations": 7,
+            "strength_total": 5.233
         },
         "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.34
+            "observations": 7,
+            "strength_total": 3.2560000000000002
+        },
+        "structural_reasoning": {
+            "observations": 7,
+            "strength_total": 1.697
         }
     },
     "mixed_structure_anomaly": {
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.67
-        },
         "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.488
+            "observations": 11,
+            "strength_total": 8.133
         },
         "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.388
-        }
-    },
-    "unknown": {
+            "observations": 11,
+            "strength_total": 5.081
+        },
         "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.67
-        },
-        "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.552
-        },
-        "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.307
-        }
-    },
-    "chaotic": {
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.712
-        },
-        "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.53
-        },
-        "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.284
-        }
-    },
-    "risk": {
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.743
-        },
-        "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.514
-        },
-        "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.267
-        }
-    },
-    "exploration": {
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.766
-        },
-        "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.502
-        },
-        "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.254
-        }
-    },
-    "conflict": {
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.783
-        },
-        "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.494
-        },
-        "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.245
-        }
-    },
-    "strategic": {
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.796
-        },
-        "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.487
-        },
-        "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.239
-        }
-    },
-    "low_information": {
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.805
-        },
-        "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.482
-        },
-        "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.235
-        }
-    },
-    "high_noise": {
-        "structural_reasoning": {
-            "observations": 1,
-            "strength_total": 0.812
-        },
-        "anomaly_reasoning": {
-            "observations": 1,
-            "strength_total": 0.478
-        },
-        "statistical_reasoning": {
-            "observations": 1,
-            "strength_total": 0.232
+            "observations": 11,
+            "strength_total": 2.7499999999999996
         }
     }
-}}
+}

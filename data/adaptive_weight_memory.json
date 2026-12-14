@@ -1,0 +1,170 @@
+{
+  "growth_pattern": {
+    "weights": {
+      "confidence": {
+        "critic": 0.25,
+        "memory": 0.25,
+        "learning": 0.25,
+        "reasoning": 0.25
+      },
+      "exploration": {
+        "best_profile": 0.7,
+        "second_profile": 0.2,
+        "third_profile": 0.1
+      },
+      "ranking": {
+        "alignment": 0.4,
+        "confidence": 0.4,
+        "usage": 0.2
+      }
+    },
+    "score": 0.925
+  },
+  "has_anomaly": {
+    "weights": {
+      "confidence": {
+        "critic": 0.25,
+        "memory": 0.25,
+        "learning": 0.25,
+        "reasoning": 0.25
+      },
+      "exploration": {
+        "best_profile": 0.7,
+        "second_profile": 0.2,
+        "third_profile": 0.1
+      },
+      "ranking": {
+        "alignment": 0.4,
+        "confidence": 0.4,
+        "usage": 0.2
+      }
+    },
+    "score": 0.925
+  },
+  "chaotic": {
+    "weights": {
+      "confidence": {
+        "critic": 0.25,
+        "memory": 0.25,
+        "learning": 0.25,
+        "reasoning": 0.25
+      },
+      "exploration": {
+        "best_profile": 0.7,
+        "second_profile": 0.2,
+        "third_profile": 0.1
+      },
+      "ranking": {
+        "alignment": 0.4,
+        "confidence": 0.4,
+        "usage": 0.2
+      }
+    },
+    "score": 0.905
+  },
+  "mixed_growth_anomaly": {
+    "weights": {
+      "confidence": {
+        "critic": 0.25,
+        "memory": 0.25,
+        "learning": 0.25,
+        "reasoning": 0.25
+      },
+      "exploration": {
+        "best_profile": 0.7,
+        "second_profile": 0.2,
+        "third_profile": 0.1
+      },
+      "ranking": {
+        "alignment": 0.4,
+        "confidence": 0.4,
+        "usage": 0.2
+      }
+    },
+    "score": 0.925
+  },
+  "constant_sequence": {
+    "weights": {
+      "confidence": {
+        "critic": 0.25,
+        "memory": 0.25,
+        "learning": 0.25,
+        "reasoning": 0.25
+      },
+      "exploration": {
+        "best_profile": 0.7,
+        "second_profile": 0.2,
+        "third_profile": 0.1
+      },
+      "ranking": {
+        "alignment": 0.4,
+        "confidence": 0.4,
+        "usage": 0.2
+      }
+    },
+    "score": 0.925
+  },
+  "low_information": {
+    "weights": {
+      "confidence": {
+        "critic": 0.25,
+        "memory": 0.25,
+        "learning": 0.25,
+        "reasoning": 0.25
+      },
+      "exploration": {
+        "best_profile": 0.7,
+        "second_profile": 0.2,
+        "third_profile": 0.1
+      },
+      "ranking": {
+        "alignment": 0.4,
+        "confidence": 0.4,
+        "usage": 0.2
+      }
+    },
+    "score": 0.905
+  },
+  "ambiguous_case": {
+    "weights": {
+      "confidence": {
+        "critic": 0.25,
+        "memory": 0.25,
+        "learning": 0.25,
+        "reasoning": 0.25
+      },
+      "exploration": {
+        "best_profile": 0.7,
+        "second_profile": 0.2,
+        "third_profile": 0.1
+      },
+      "ranking": {
+        "alignment": 0.4,
+        "confidence": 0.4,
+        "usage": 0.2
+      }
+    },
+    "score": 0.905
+  },
+  "mixed_structure_anomaly": {
+    "weights": {
+      "confidence": {
+        "critic": 0.25,
+        "memory": 0.25,
+        "learning": 0.25,
+        "reasoning": 0.25
+      },
+      "exploration": {
+        "best_profile": 0.7,
+        "second_profile": 0.2,
+        "third_profile": 0.1
+      },
+      "ranking": {
+        "alignment": 0.4,
+        "confidence": 0.4,
+        "usage": 0.2
+      }
+    },
+    "score": 0.925
+  }
+}
