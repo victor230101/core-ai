@@ -107,13 +107,45 @@ class UnifiedStrategicChain:
 
             })
 
+        adaptive_weights = (
+
+            state.strategy
+
+            .get(
+
+                "weights",
+
+                {}
+
+            )
+
+            .get(
+
+                "ranking",
+
+                {
+
+                    "alignment":0.40,
+
+                    "confidence":0.40,
+
+                    "usage":0.20
+
+                }
+
+            )
+
+        )
+
         ranked = []
 
         if ranking_candidates:
 
             ranked = self.ranking.rank(
 
-                ranking_candidates
+                ranking_candidates,
+
+                adaptive_weights
 
             )
 
@@ -129,7 +161,7 @@ class UnifiedStrategicChain:
 
         state.strategic_guidance = guidance
 
-        state.strategy = {
+        state.strategy.update({
 
             "ranking":
             ranked,
@@ -140,6 +172,6 @@ class UnifiedStrategicChain:
 
             if ranked else None
 
-        }
+        })
 
         return state

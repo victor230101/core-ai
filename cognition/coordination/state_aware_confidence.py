@@ -1,24 +1,136 @@
-﻿class StateAwareConfidence:
+﻿from cognition.coordination.adaptive_confidence import AdaptiveConfidence
 
-    def run(self,state):
+class StateAwareConfidence:
 
-        confidence = state.confidence
+    def __init__(self):
 
-        learning = state.learning_metrics.get(
+        self.adaptive = AdaptiveConfidence()
 
-            "learning_score",
+    def run(
 
-            0
+        self,
+
+        state
+
+    ):
+
+        weights = (
+
+            state.strategy
+
+            .get(
+
+                "weights",
+
+                {}
+
+            )
+
+            .get(
+
+                "confidence",
+
+                {
+
+                    "critic": 0.25,
+
+                    "memory": 0.25,
+
+                    "learning": 0.25,
+
+                    "reasoning": 0.25
+
+                }
+
+            )
 
         )
 
-        confidence += learning * 0.10
+        critic_score = (
 
-        state.final_confidence = round(
+            state.critic.get(
 
-            min(confidence,1.0),
+                "critic_score",
 
-            3
+                1.0
+
+            )
+
+        )
+
+        memory_score = (
+
+            state.strategic_intelligence
+
+            .get(
+
+                "memory",
+
+                {}
+
+            )
+
+            .get(
+
+                "best_confidence",
+
+                0.80
+
+            )
+
+        )
+
+        learning_score = (
+
+            state.learning_metrics
+
+            .get(
+
+                "learning_score",
+
+                0.80
+
+            )
+
+        )
+
+        reasoning_score = (
+
+            state.reasoning
+
+            .get(
+
+                "winner",
+
+                {}
+
+            )
+
+            .get(
+
+                "final_score",
+
+                10
+
+            ) / 15
+
+        )
+
+        state.final_confidence = (
+
+            self.adaptive.calculate(
+
+                critic_score,
+
+                memory_score,
+
+                learning_score,
+
+                reasoning_score,
+
+                weights
+
+            )
 
         )
 

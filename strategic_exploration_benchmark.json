@@ -1,0 +1,19 @@
+{
+    "cycles": 1000,
+    "unique_profiles": 3,
+    "max_profile_share": 0.666,
+    "distribution": {
+        "conservative": {
+            "count": 666,
+            "share": 0.666
+        },
+        "balanced": {
+            "count": 122,
+            "share": 0.122
+        },
+        "aggressive": {
+            "count": 212,
+            "share": 0.212
+        }
+    }
+}

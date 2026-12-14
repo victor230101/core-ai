@@ -28,6 +28,8 @@ class CognitiveState:
 
         self.strategic_guidance = {}
 
+        self.strategic_intelligence = {}
+
         self.profile_learning = {}
 
         self.mutation_learning = {}

@@ -1,12 +1,16 @@
-﻿from cognition.strategic_memory.auto_learning_pipeline import AutoLearningPipeline
+﻿from cognition.strategic_memory.experience_consolidator import ExperienceConsolidator
 
-from cognition.strategic_memory.experience_consolidator import ExperienceConsolidator
+from cognition.strategic_memory.strategic_memory import StrategicMemory
+
+from cognition.strategic_memory.profile_learning import StrategicProfileLearning
 
 class AutoLearningPipelineV2:
 
     def __init__(self):
 
-        self.learning = AutoLearningPipeline()
+        self.memory = StrategicMemory()
+
+        self.profile_learning = StrategicProfileLearning()
 
         self.consolidator = ExperienceConsolidator()
 
@@ -28,20 +32,6 @@ class AutoLearningPipelineV2:
 
     ):
 
-        learning = self.learning.process(
-
-            goal,
-
-            plan,
-
-            alignment,
-
-            confidence,
-
-            profile
-
-        )
-
         consolidation = self.consolidator.evaluate(
 
             similarity,
@@ -62,14 +52,50 @@ class AutoLearningPipelineV2:
 
         )
 
+        learned = False
+
+        if consolidation["accepted"]:
+
+            self.memory.update(
+
+                goal,
+
+                plan,
+
+                alignment,
+
+                confidence
+
+            )
+
+            self.profile_learning.update(
+
+                profile,
+
+                alignment
+
+            )
+
+            learned = True
+
         return {
 
-            "learning":
+            "goal":
+            goal,
 
-            learning,
+            "profile":
+            profile,
+
+            "alignment":
+            alignment,
+
+            "confidence":
+            confidence,
+
+            "learned":
+            learned,
 
             "consolidation":
-
             consolidation
 
         }

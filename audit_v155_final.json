@@ -1,0 +1,16 @@
+{
+    "version": "V1.5.5",
+    "executions": 12000,
+    "total_time": 22.3856,
+    "throughput": 536.06,
+    "average_confidence": 0.94,
+    "average_learning_score": 0.927,
+    "profile_diversity": 1,
+    "mutation_diversity": 1,
+    "profiles": {
+        "conservative": 12000
+    },
+    "mutations": {
+        "Validar evidencias coletadas": 12000
+    }
+}

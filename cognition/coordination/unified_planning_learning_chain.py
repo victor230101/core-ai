@@ -1,6 +1,6 @@
 ﻿from cognition.planning.multi_plan_generator import MultiPlanGenerator
 
-from cognition.strategic_memory.auto_learning_pipeline import AutoLearningPipeline
+from cognition.strategic_memory.auto_learning_pipeline_v2 import AutoLearningPipelineV2
 
 from cognition.strategic_memory.strategic_intelligence import StrategicIntelligence
 
@@ -10,7 +10,7 @@ class UnifiedPlanningLearningChain:
 
         self.multi_plan = MultiPlanGenerator()
 
-        self.learning = AutoLearningPipeline()
+        self.learning = AutoLearningPipelineV2()
 
         self.intelligence = StrategicIntelligence()
 
@@ -58,7 +58,9 @@ class UnifiedPlanningLearningChain:
 
             state.final_confidence,
 
-            winner["profile"]
+            winner["profile"],
+
+            0.50
 
         )
 

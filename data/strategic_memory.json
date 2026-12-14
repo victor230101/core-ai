@@ -1,11 +1,101 @@
 ﻿{
     "Identificar e explicar a anomalia": {
-        "count": 11,
+        "count": 5020,
         "best_alignment": 0.91,
         "best_confidence": 0.96,
         "best_plan": [
             "Investigar origem da anomalia",
             "Medir impacto"
+        ]
+    },
+    "Validar e sustentar crescimento": {
+        "count": 5000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Reduzir perdas e restaurar estabilidade": {
+        "count": 5000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Preservar estabilidade e monitorar desvios": {
+        "count": 5000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Coletar mais informacoes": {
+        "count": 5000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Descobrir contexto e reduzir incerteza": {
+        "count": 5000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Explicar crescimento com anomalia": {
+        "count": 1000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Mitigar risco sistemico": {
+        "count": 1000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Descobrir novas oportunidades": {
+        "count": 1000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Resolver comportamento imprevisivel": {
+        "count": 1000,
+        "best_alignment": 0.91,
+        "best_confidence": 0.94,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
         ]
     }
 }
