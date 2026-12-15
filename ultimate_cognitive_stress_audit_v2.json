@@ -1,0 +1,94 @@
+{
+    "LOW": {
+        "runs": 100,
+        "errors": 0,
+        "runtime_seconds": 0.492,
+        "throughput": 203.1,
+        "latency_ms_avg": 4.913,
+        "latency_ms_max": 49.344,
+        "latency_ms_min": 2.34,
+        "memory_current_mb": 0.31,
+        "memory_peak_mb": 0.34,
+        "unique_winners": 3,
+        "winner_distribution": {
+            "anomaly_reasoning": 69,
+            "statistical_reasoning": 17,
+            "structural_reasoning": 14
+        },
+        "selection_distribution": {
+            "anomaly_reasoning_v2": 82,
+            "anomaly_reasoning": 18
+        },
+        "avg_learning": 0.905,
+        "avg_confidence": 0.9
+    },
+    "MEDIUM": {
+        "runs": 1000,
+        "errors": 0,
+        "runtime_seconds": 2.529,
+        "throughput": 395.38,
+        "latency_ms_avg": 2.518,
+        "latency_ms_max": 17.782,
+        "latency_ms_min": 2.223,
+        "memory_current_mb": 0.21,
+        "memory_peak_mb": 0.29,
+        "unique_winners": 3,
+        "winner_distribution": {
+            "anomaly_reasoning": 720,
+            "structural_reasoning": 149,
+            "statistical_reasoning": 131
+        },
+        "selection_distribution": {
+            "anomaly_reasoning": 149,
+            "anomaly_reasoning_v2": 851
+        },
+        "avg_learning": 0.905,
+        "avg_confidence": 0.9
+    },
+    "HIGH": {
+        "runs": 10000,
+        "errors": 0,
+        "runtime_seconds": 24.178,
+        "throughput": 413.6,
+        "latency_ms_avg": 2.407,
+        "latency_ms_max": 8.629,
+        "latency_ms_min": 2.227,
+        "memory_current_mb": 0.59,
+        "memory_peak_mb": 0.75,
+        "unique_winners": 3,
+        "winner_distribution": {
+            "anomaly_reasoning": 7194,
+            "statistical_reasoning": 1377,
+            "structural_reasoning": 1429
+        },
+        "selection_distribution": {
+            "anomaly_reasoning_v2": 8682,
+            "anomaly_reasoning": 1318
+        },
+        "avg_learning": 0.905,
+        "avg_confidence": 0.9
+    },
+    "EXTREME": {
+        "runs": 50000,
+        "errors": 0,
+        "runtime_seconds": 129.196,
+        "throughput": 387.01,
+        "latency_ms_avg": 2.571,
+        "latency_ms_max": 41.426,
+        "latency_ms_min": 2.23,
+        "memory_current_mb": 2.63,
+        "memory_peak_mb": 2.7,
+        "unique_winners": 3,
+        "winner_distribution": {
+            "statistical_reasoning": 7061,
+            "anomaly_reasoning": 35878,
+            "structural_reasoning": 7061
+        },
+        "selection_distribution": {
+            "anomaly_reasoning_v2": 42923,
+            "anomaly_reasoning": 7077
+        },
+        "avg_learning": 0.905,
+        "avg_confidence": 0.9
+    }
+}

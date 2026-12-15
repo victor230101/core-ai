@@ -1,16 +1,16 @@
 {
     "growth_pattern": {
         "anomaly_reasoning": {
-            "observations": 12,
-            "strength_total": 8.582
+            "observations": 27,
+            "strength_total": 17.806
         },
         "statistical_reasoning": {
-            "observations": 12,
-            "strength_total": 6.6160000000000005
+            "observations": 27,
+            "strength_total": 15.193999999999999
         },
         "structural_reasoning": {
-            "observations": 12,
-            "strength_total": 3.549000000000001
+            "observations": 27,
+            "strength_total": 7.445000000000001
         }
     },
     "has_anomaly": {
@@ -29,86 +29,86 @@
     },
     "chaotic": {
         "anomaly_reasoning": {
-            "observations": 11,
-            "strength_total": 8.192000000000002
+            "observations": 21,
+            "strength_total": 14.985000000000003
         },
         "statistical_reasoning": {
-            "observations": 11,
-            "strength_total": 5.212
+            "observations": 21,
+            "strength_total": 9.808999999999997
         },
         "structural_reasoning": {
-            "observations": 11,
-            "strength_total": 2.935
+            "observations": 21,
+            "strength_total": 5.943999999999999
         }
     },
     "mixed_growth_anomaly": {
         "anomaly_reasoning": {
-            "observations": 11,
-            "strength_total": 8.068
+            "observations": 21,
+            "strength_total": 14.800999999999998
         },
         "statistical_reasoning": {
-            "observations": 11,
-            "strength_total": 5.262000000000001
+            "observations": 21,
+            "strength_total": 9.900000000000002
         },
         "structural_reasoning": {
-            "observations": 11,
-            "strength_total": 2.943
+            "observations": 21,
+            "strength_total": 6.047
         }
     },
     "constant_sequence": {
         "anomaly_reasoning": {
-            "observations": 11,
-            "strength_total": 7.802999999999999
+            "observations": 21,
+            "strength_total": 13.655999999999997
         },
         "statistical_reasoning": {
-            "observations": 11,
-            "strength_total": 5.335000000000001
+            "observations": 21,
+            "strength_total": 9.870000000000001
         },
         "structural_reasoning": {
-            "observations": 11,
-            "strength_total": 3.0869999999999997
+            "observations": 21,
+            "strength_total": 7.176
         }
     },
     "low_information": {
         "anomaly_reasoning": {
-            "observations": 11,
-            "strength_total": 8.254999999999999
+            "observations": 20,
+            "strength_total": 14.547999999999998
         },
         "statistical_reasoning": {
-            "observations": 11,
-            "strength_total": 5.068
+            "observations": 20,
+            "strength_total": 9.269
         },
         "structural_reasoning": {
-            "observations": 11,
-            "strength_total": 2.58
+            "observations": 20,
+            "strength_total": 5.034000000000002
         }
     },
     "ambiguous_case": {
         "anomaly_reasoning": {
-            "observations": 7,
-            "strength_total": 5.233
+            "observations": 12,
+            "strength_total": 8.712
         },
         "statistical_reasoning": {
-            "observations": 7,
-            "strength_total": 3.2560000000000002
+            "observations": 12,
+            "strength_total": 5.596
         },
         "structural_reasoning": {
-            "observations": 7,
-            "strength_total": 1.697
+            "observations": 12,
+            "strength_total": 3.0370000000000004
         }
     },
     "mixed_structure_anomaly": {
         "anomaly_reasoning": {
-            "observations": 11,
-            "strength_total": 8.133
+            "observations": 20,
+            "strength_total": 14.277000000000001
         },
         "statistical_reasoning": {
-            "observations": 11,
-            "strength_total": 5.081
+            "observations": 20,
+            "strength_total": 9.35
         },
         "structural_reasoning": {
-            "observations": 11,
-            "strength_total": 2.7499999999999996
+            "observations": 20,
+            "strength_total": 5.3790000000000004
         }
     }
 }

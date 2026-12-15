@@ -1,4 +1,4 @@
-﻿class MultiReasoning:
+class MultiReasoning:
 
     def evaluate(
         self,
@@ -52,7 +52,15 @@
 
             context_score = 0
 
+            promotion_bonus = 0
+
             selected = None
+
+            promoted_versions = {
+                "anomaly_reasoning":"anomaly_reasoning_v2",
+                "statistical_reasoning":"statistical_reasoning_v2",
+                "structural_reasoning":"structural_reasoning_v2"
+            }
 
             for h in hypotheses:
 
@@ -100,6 +108,10 @@
             if selected is None and len(hypotheses) > 0:
                 selected = hypotheses[0]
 
+            if strategy_name in promoted_versions:
+
+                promotion_bonus = 0.50
+
             final_score = round(
 
                 (
@@ -118,9 +130,7 @@
                     context_score * 0.40
                 )
 
-                -
-
-                drift_penalty
+                - drift_penalty + promotion_bonus
 
             , 2)
 
@@ -136,7 +146,9 @@
 
                 "final_score": final_score,
 
-                "winner": selected
+                "winner": selected,
+                "promotion_bonus": 0,
+                "evolution_version": "base"
             })
 
         results.sort(
@@ -195,3 +207,5 @@
 
             "decision_quality": quality
         }
+
+

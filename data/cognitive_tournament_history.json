@@ -41,6 +41,13 @@
             "score_a": 0.75,
             "score_b": 1.00525,
             "winner": "structural_reasoning_v2"
+        },
+        {
+            "strategy_a": "anomaly_reasoning_v1",
+            "strategy_b": "anomaly_reasoning_v2",
+            "score_a": 0.921,
+            "score_b": 0.993,
+            "winner": "anomaly_reasoning_v2"
         }
     ]
 }

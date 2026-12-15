@@ -13,52 +13,72 @@
     },
     "growth_pattern": {
         "statistical_reasoning": {
-            "wins": 1010,
-            "confidence_total": 939.1199999999808,
-            "learning_total": 929.1899999999844
+            "wins": 1025,
+            "confidence_total": 952.6199999999805,
+            "learning_total": 942.764999999984
         },
         "anomaly_reasoning": {
             "wins": 5,
             "confidence_total": 4.5,
             "learning_total": 4.605
+        },
+        "anomaly_reasoning_v2": {
+            "wins": 1,
+            "confidence_total": 0.8649,
+            "learning_total": 0.8649
         }
     },
     "constant_sequence": {
         "structural_reasoning": {
-            "wins": 1005,
-            "confidence_total": 984.6200000000124,
-            "learning_total": 974.6050000000196
+            "wins": 1015,
+            "confidence_total": 993.6200000000122,
+            "learning_total": 983.6550000000193
         },
         "anomaly_reasoning": {
             "wins": 9,
             "confidence_total": 8.100000000000001,
             "learning_total": 8.265
+        },
+        "anomaly_reasoning_v2": {
+            "wins": 1,
+            "confidence_total": 0.8649,
+            "learning_total": 0.8649
         }
     },
     "mixed_growth_anomaly": {
         "anomaly_reasoning": {
-            "wins": 14,
-            "confidence_total": 12.720000000000002,
-            "learning_total": 12.870000000000001
+            "wins": 24,
+            "confidence_total": 21.719999999999995,
+            "learning_total": 21.920000000000005
+        },
+        "anomaly_reasoning_v2": {
+            "wins": 1,
+            "confidence_total": 0.8649,
+            "learning_total": 0.8649
         }
     },
     "mixed_structure_anomaly": {
         "anomaly_reasoning": {
-            "wins": 12,
-            "confidence_total": 10.840000000000002,
-            "learning_total": 11.020000000000001
+            "wins": 21,
+            "confidence_total": 18.939999999999998,
+            "learning_total": 19.165000000000003
         },
         "structural_reasoning": {
             "wins": 1,
             "confidence_total": 0.94,
             "learning_total": 0.925
+        },
+        "anomaly_reasoning_v2": {
+            "wins": 1,
+            "confidence_total": 0.8649,
+            "learning_total": 0.8649
         }
     },
     "ambiguous_case": {
         "anomaly_reasoning": {
-            "wins": 10,
-            "confidence_total": 9.120000000000001,
-            "learning_total": 9.110000000000001
+            "wins": 15,
+            "confidence_total": 13.620000000000003,
+            "learning_total": 13.634999999999998
         }
     },
     "unknown": {
@@ -75,14 +95,19 @@
     },
     "chaotic": {
         "anomaly_reasoning": {
-            "wins": 12,
-            "confidence_total": 10.840000000000002,
-            "learning_total": 10.879999999999999
+            "wins": 22,
+            "confidence_total": 19.839999999999996,
+            "learning_total": 19.93
         },
         "structural_reasoning": {
             "wins": 1,
             "confidence_total": 0.94,
             "learning_total": 0.925
+        },
+        "anomaly_reasoning_v2": {
+            "wins": 1,
+            "confidence_total": 0.8649,
+            "learning_total": 0.8649
         }
     },
     "risk": {
@@ -120,9 +145,14 @@
             "learning_total": 0.925
         },
         "anomaly_reasoning": {
-            "wins": 11,
-            "confidence_total": 9.900000000000002,
-            "learning_total": 9.955
+            "wins": 20,
+            "confidence_total": 18.0,
+            "learning_total": 18.099999999999998
+        },
+        "anomaly_reasoning_v2": {
+            "wins": 1,
+            "confidence_total": 0.8649,
+            "learning_total": 0.8649
         }
     },
     "high_noise": {

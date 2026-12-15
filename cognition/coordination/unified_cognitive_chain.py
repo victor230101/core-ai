@@ -1,14 +1,16 @@
-from cognition.reasoning.multi_reasoning import MultiReasoning
-
+﻿from cognition.reasoning.multi_reasoning import MultiReasoning
 from cognition.synthesis.synthesis_layer import CognitiveSynthesis
-
 from cognition.critic.critic_layer import CognitiveCritic
-
 from cognition.metacognition.metacognition_layer import MetacognitionLayer
 
 from cognition.adaptive_intelligence.cognitive_ensemble import CognitiveEnsemble
-
 from cognition.adaptive_intelligence.ensemble_reasoning_layer import EnsembleReasoningLayer
+from cognition.adaptive_intelligence.evolution_strategy_provider import EvolutionStrategyProvider
+
+from cognition.coordination.adaptive_cognitive_selection import (
+    AdaptiveCognitiveSelection
+)
+
 
 class UnifiedCognitiveChain:
 
@@ -26,12 +28,13 @@ class UnifiedCognitiveChain:
 
         self.ensemble_reasoning = EnsembleReasoningLayer()
 
+        self.evolution = EvolutionStrategyProvider()
+
+        self.selection = AdaptiveCognitiveSelection()
+
     def run(
-
         self,
-
         state
-
     ):
 
         if "anomaly" in state.context:
@@ -77,16 +80,29 @@ class UnifiedCognitiveChain:
         else:
 
             hypotheses = [
+
                 "Existe possivel anomalia.",
+
                 "Existe tendencia de crescimento.",
+
                 "Existe regularidade entre elementos."
             ]
 
         ensemble = self.ensemble.build(
-
             state.context
-
         )
+
+        selection = self.selection.select(
+            state.context
+        )
+
+        selected_strategy = (
+            selection["selected"]
+        )
+
+        state.metadata[
+            "selected_strategy"
+        ] = selected_strategy
 
         strategies = []
 
@@ -95,41 +111,19 @@ class UnifiedCognitiveChain:
             strategies = [
 
                 {
-
-                    "name":
-
-                    "anomaly_reasoning",
-
-                    "score":
-
-                    5
-
+                    "name": "anomaly_reasoning",
+                    "score": 5
                 },
 
                 {
-
-                    "name":
-
-                    "statistical_reasoning",
-
-                    "score":
-
-                    4
-
+                    "name": "statistical_reasoning",
+                    "score": 4
                 },
 
                 {
-
-                    "name":
-
-                    "structural_reasoning",
-
-                    "score":
-
-                    3
-
+                    "name": "structural_reasoning",
+                    "score": 3
                 }
-
             ]
 
         else:
@@ -146,30 +140,36 @@ class UnifiedCognitiveChain:
 
                     drift_penalty = 1
 
+                bonus = 0
+
+                base_name = item["strategy"]
+
+                if (
+                    selected_strategy.startswith(
+                        base_name
+                    )
+                ):
+                    bonus = 1.0
+
                 strategies.append({
 
                     "name":
-
                     item["strategy"],
 
                     "score":
-
                     round(
-
                         item["weight"] * 10,
-
                         2
-
                     ),
 
                     "ensemble_weight":
-
                     item["weight"],
 
                     "drift_penalty":
+                    drift_penalty,
 
-                    drift_penalty
-
+                    "selection_bonus":
+                    bonus
                 })
 
         reasoning = self.reasoning.evaluate(
@@ -177,67 +177,41 @@ class UnifiedCognitiveChain:
             hypotheses,
 
             {
-
                 "strategies":
-
                 strategies
-
             },
 
             max(
-
                 state.final_confidence,
-
                 0.5
-
             )
-
         )
 
         ensemble_reasoning = (
-
             self.ensemble_reasoning.evaluate(
-
                 reasoning,
-
                 ensemble
-
             )
-
         )
 
         synthesis = self.synthesis.synthesize(
-
             reasoning,
-
             state.context,
-
             ensemble
-
         )
 
         critic = self.critic.evaluate(
-
             synthesis,
-
             reasoning
-
         )
 
         meta = self.meta.explain(
-
             reasoning["winner"],
-
             reasoning,
-
             state.context,
-
             state.final_confidence,
-
             synthesis,
-
             critic
-
         )
 
         state.reasoning = reasoning
@@ -248,9 +222,16 @@ class UnifiedCognitiveChain:
 
         state.metacognition = meta
 
-        state.metadata["ensemble_reasoning"] = ensemble_reasoning
+        state.metadata[
+            "ensemble_reasoning"
+        ] = ensemble_reasoning
 
-        state.metadata["cognitive_ensemble"] = ensemble
+        state.metadata[
+            "cognitive_ensemble"
+        ] = ensemble
+
+        state.metadata[
+            "promoted_strategies"
+        ] = self.evolution.get_promoted()
 
         return state
-

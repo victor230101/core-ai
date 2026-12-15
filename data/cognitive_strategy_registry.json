@@ -2,7 +2,7 @@
     "anomaly_reasoning_v1": {
         "generation": 1,
         "wins": 2,
-        "losses": 2,
+        "losses": 3,
         "promotions": 0
     },
     "statistical_reasoning_v1": {
@@ -19,7 +19,7 @@
     },
     "anomaly_reasoning_v2": {
         "generation": 1,
-        "wins": 32,
+        "wins": 33,
         "losses": 5,
         "promotions": 4
     },

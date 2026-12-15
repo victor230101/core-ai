@@ -1,0 +1,580 @@
+﻿# EVOLUTION DRIVEN WINNER AUDIT
+==================================================
+cognition\coordination\unified_cognitive_chain.py
+==================================================
+from cognition.reasoning.multi_reasoning import MultiReasoning
+
+from cognition.synthesis.synthesis_layer import CognitiveSynthesis
+
+from cognition.critic.critic_layer import CognitiveCritic
+
+from cognition.metacognition.metacognition_layer import MetacognitionLayer
+
+from cognition.adaptive_intelligence.cognitive_ensemble import CognitiveEnsemble
+
+from cognition.adaptive_intelligence.ensemble_reasoning_layer import EnsembleReasoningLayer
+from cognition.adaptive_intelligence.evolution_strategy_provider import EvolutionStrategyProvider
+
+class UnifiedCognitiveChain:
+
+    def __init__(self):
+
+        self.reasoning = MultiReasoning()
+
+        self.synthesis = CognitiveSynthesis()
+
+        self.critic = CognitiveCritic()
+
+        self.meta = MetacognitionLayer()
+
+        self.ensemble = CognitiveEnsemble()
+
+        self.ensemble_reasoning = EnsembleReasoningLayer()
+        self.evolution = EvolutionStrategyProvider()
+
+    def run(
+
+        self,
+
+        state
+
+    ):
+
+        if "anomaly" in state.context:
+
+            hypotheses = [
+                "Existe possivel anomalia."
+            ]
+
+        elif "growth" in state.context:
+
+            hypotheses = [
+                "Existe tendencia de crescimento."
+            ]
+
+        elif (
+            "structure" in state.context
+            or
+            "constant" in state.context
+        ):
+
+            hypotheses = [
+                "Existe regularidade entre elementos."
+            ]
+
+        elif "ambiguous" in state.context:
+
+            hypotheses = [
+                "Existem multiplas interpretacoes possiveis."
+            ]
+
+        elif "low_information" in state.context:
+
+            hypotheses = [
+                "Existem poucos dados disponiveis."
+            ]
+
+        elif "chaotic" in state.context:
+
+            hypotheses = [
+                "Existe comportamento imprevisivel."
+            ]
+
+        else:
+
+            hypotheses = [
+                "Existe possivel anomalia.",
+                "Existe tendencia de crescimento.",
+                "Existe regularidade entre elementos."
+            ]
+
+        ensemble = self.ensemble.build(
+
+            state.context
+
+        )
+
+        strategies = []
+
+        if len(ensemble) == 0:
+
+            strategies = [
+
+                {
+
+                    "name":
+
+                    "anomaly_reasoning",
+
+                    "score":
+
+                    5
+
+                },
+
+                {
+
+                    "name":
+
+                    "statistical_reasoning",
+
+                    "score":
+
+                    4
+
+                },
+
+                {
+
+                    "name":
+
+                    "structural_reasoning",
+
+                    "score":
+
+                    3
+
+                }
+
+            ]
+
+        else:
+
+            for item in ensemble:
+
+                drift_penalty = 0
+
+                if item["strength"] < 0.30:
+
+                    drift_penalty = 2
+
+                elif item["strength"] < 0.50:
+
+                    drift_penalty = 1
+
+                strategies.append({
+
+                    "name":
+
+                    item["strategy"],
+
+                    "score":
+
+                    round(
+
+                        item["weight"] * 10,
+
+                        2
+
+                    ),
+
+                    "ensemble_weight":
+
+                    item["weight"],
+
+                    "drift_penalty":
+
+                    drift_penalty
+
+                })
+
+        reasoning = self.reasoning.evaluate(
+
+            hypotheses,
+
+            {
+
+                "strategies":
+
+                strategies
+
+            },
+
+            max(
+
+                state.final_confidence,
+
+                0.5
+
+            )
+
+        )
+
+        ensemble_reasoning = (
+
+            self.ensemble_reasoning.evaluate(
+
+                reasoning,
+
+                ensemble
+
+            )
+
+        )
+
+        synthesis = self.synthesis.synthesize(
+
+            reasoning,
+
+            state.context,
+
+            ensemble
+
+        )
+
+        critic = self.critic.evaluate(
+
+            synthesis,
+
+            reasoning
+
+        )
+
+        meta = self.meta.explain(
+
+            reasoning["winner"],
+
+            reasoning,
+
+            state.context,
+
+            state.final_confidence,
+
+            synthesis,
+
+            critic
+
+        )
+
+        state.reasoning = reasoning
+
+        state.synthesis = synthesis
+
+        state.critic = critic
+
+        state.metacognition = meta
+
+        state.metadata["ensemble_reasoning"] = ensemble_reasoning
+
+        state.metadata["cognitive_ensemble"] = ensemble
+
+        state.metadata["promoted_strategies"] = (
+            self.evolution.get_promoted()
+        )
+
+        return state
+
+
+==================================================
+cognition\reasoning\multi_reasoning.py
+==================================================
+class MultiReasoning:
+
+    def evaluate(
+        self,
+        hypotheses,
+        strategies,
+        confidence=0.0
+    ):
+
+        results = []
+
+        strategy_list = []
+
+        if isinstance(strategies, dict):
+
+            if "strategies" in strategies:
+                strategy_list = strategies["strategies"]
+
+            elif "selected" in strategies:
+                strategy_list = [
+                    strategies["selected"]
+                ]
+
+        if len(strategy_list) == 0:
+
+            strategy_list = [{
+                "name": "general_reasoning",
+                "score": 1
+            }]
+
+        for strategy in strategy_list:
+
+            strategy_name = strategy.get(
+                "name",
+                "general_reasoning"
+            )
+
+            base_score = strategy.get(
+                "score",
+                1
+            )
+
+            drift_penalty = strategy.get(
+                "drift_penalty",
+                0
+            )
+
+            contextual_bonus = round(
+                confidence * 10,
+                2
+            )
+
+            context_score = 0
+
+            promotion_bonus = 0
+
+            selected = None
+
+            promoted_versions = {
+                "anomaly_reasoning":"anomaly_reasoning_v2",
+                "statistical_reasoning":"statistical_reasoning_v2",
+                "structural_reasoning":"structural_reasoning_v2"
+            }
+
+            for h in hypotheses:
+
+                text = h.lower()
+
+                if (
+                    strategy_name == "anomaly_reasoning"
+                    and
+                    "anomalia" in text
+                ):
+
+                    context_score += 12
+                    selected = h
+
+                elif (
+                    strategy_name == "statistical_reasoning"
+                    and
+                    (
+                        "crescimento" in text
+                        or
+                        "queda" in text
+                        or
+                        "aritmetica" in text
+                    )
+                ):
+
+                    context_score += 12
+                    selected = h
+
+                elif (
+                    strategy_name == "structural_reasoning"
+                    and
+                    (
+                        "regularidade" in text
+                        or
+                        "constante" in text
+                        or
+                        "estrutura" in text
+                    )
+                ):
+
+                    context_score += 15
+                    selected = h
+
+            if selected is None and len(hypotheses) > 0:
+                selected = hypotheses[0]
+
+            if strategy_name in promoted_versions:
+
+                promotion_bonus = 0.50
+
+            final_score = round(
+
+                (
+                    base_score * 0.40
+                )
+
+                +
+
+                (
+                    contextual_bonus * 0.20
+                )
+
+                +
+
+                (
+                    context_score * 0.40
+                )
+
+                - drift_penalty + promotion_bonus
+
+            , 2)
+
+            results.append({
+
+                "strategy": strategy_name,
+
+                "base_score": base_score,
+
+                "confidence": confidence,
+
+                "context_score": context_score,
+
+                "final_score": final_score,
+
+                "winner": selected,
+                "promotion_bonus": 0,
+                "evolution_version": "base"
+            })
+
+        results.sort(
+            key=lambda r: r["final_score"],
+            reverse=True
+        )
+
+        winner = results[0]
+
+        runner_up = (
+            results[1]
+            if len(results) > 1
+            else None
+        )
+
+        margin = 0
+
+        if runner_up:
+
+            margin = round(
+                winner["final_score"]
+                -
+                runner_up["final_score"],
+                2
+            )
+
+        confidence_gap = round(
+            margin /
+            max(
+                winner["final_score"],
+                1
+            ),
+            3
+        )
+
+        if confidence_gap > 0.15:
+            quality = "high"
+
+        elif confidence_gap > 0.05:
+            quality = "medium"
+
+        else:
+            quality = "low"
+
+        return {
+
+            "results": results,
+
+            "winner": winner,
+
+            "runner_up": runner_up,
+
+            "decision_margin": margin,
+
+            "confidence_gap": confidence_gap,
+
+            "decision_quality": quality
+        }
+
+
+==================================================
+cognition\coordination\adaptive_cognitive_selection.py
+==================================================
+from cognition.adaptive_intelligence.cognitive_strength_memory import CognitiveStrengthMemory
+from cognition.strategic_memory.cognitive_performance_memory import CognitivePerformanceMemory
+from cognition.adaptive_intelligence.evolution_strategy_provider import EvolutionStrategyProvider
+
+
+class AdaptiveCognitiveSelection:
+
+    def __init__(self):
+
+        self.performance = CognitivePerformanceMemory()
+
+        self.strength = CognitiveStrengthMemory()
+
+        self.evolution = EvolutionStrategyProvider()
+
+    def select(
+        self,
+        context
+    ):
+
+        ranking = self.performance.ranking(
+            context
+        )
+
+        promoted = self.evolution.get_promoted()
+
+        if len(ranking) == 0:
+
+            return {
+
+                "selected":
+                "anomaly_reasoning",
+
+                "promoted":
+                promoted,
+
+                "candidates":
+                []
+            }
+
+        candidates = []
+
+        for item in ranking:
+
+            strength_score = (
+                self.strength.score(
+                    item["strategy"]
+                )
+            )
+
+            context_score = (
+                item["average_learning"]
+            )
+
+            fusion_score = round(
+
+                (
+                    context_score * 0.50
+                )
+
+                +
+
+                (
+                    strength_score * 0.50
+                )
+
+            ,3)
+
+            candidates.append({
+
+                "strategy":
+                item["strategy"],
+
+                "fusion_score":
+                fusion_score
+            })
+
+        candidates.sort(
+            key=lambda x:
+            x["fusion_score"],
+            reverse=True
+        )
+
+        selected = candidates[0]["strategy"]
+
+        return {
+
+            "selected":
+            selected,
+
+            "promoted":
+            promoted,
+
+            "candidates":
+            candidates
+        }

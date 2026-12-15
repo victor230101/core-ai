@@ -3,10 +3,10 @@
         "strategy": "anomaly_reasoning_v2",
         "parent": "anomaly_reasoning",
         "generation": 2,
-        "confidence_weight": 0.969,
-        "context_weight": 1.064,
-        "ensemble_weight": 0.929,
-        "drift_sensitivity": 1.112
+        "confidence_weight": 0.919,
+        "context_weight": 1.163,
+        "ensemble_weight": 0.856,
+        "drift_sensitivity": 1.034
     },
     "statistical_reasoning_v2": {
         "strategy": "statistical_reasoning_v2",

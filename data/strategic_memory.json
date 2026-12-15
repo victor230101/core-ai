@@ -397,5 +397,125 @@
             "Medir impacto",
             "Comparar eventos"
         ]
+    },
+    "Evolution Validation": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "stress_test": {
+        "count": 28,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "Evolution Activation": {
+        "count": 4,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "evolution_benchmark": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "validation": {
+        "count": 6,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "promotion_validation": {
+        "count": 6,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "winner_validation": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "evolution_validation": {
+        "count": 6,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "promotion_trace": {
+        "count": 6,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "winner_integration_test": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "final_evolution_test": {
+        "count": 1,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
+    },
+    "ultimate_audit": {
+        "count": 7,
+        "best_alignment": 0.91,
+        "best_confidence": 0.9,
+        "best_plan": [
+            "Investigar origem",
+            "Medir impacto",
+            "Comparar eventos"
+        ]
     }
 }
